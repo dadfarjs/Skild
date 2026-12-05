@@ -1,4 +1,7 @@
 {
+  "cSpell.words": [
+      "Skild"
+  ],
   "files.watcherExclude": {
     "**/routeTree.gen.ts": true
   },
