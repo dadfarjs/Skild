@@ -1,12 +1,10 @@
+import { TanStackDevtools } from "@tanstack/react-devtools";
 import {
   HeadContent,
   Scripts,
   createRootRouteWithContext,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { TanStackDevtools } from "@tanstack/react-devtools";
-import Footer from "../components/Footer";
-import Header from "../components/Header";
 
 import ClerkProvider from "../integrations/clerk/provider";
 
@@ -16,7 +14,9 @@ import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 
 import appCss from "../styles.css?url";
 
+import Navbar from "#/components/Navbar";
 import type { QueryClient } from "@tanstack/react-query";
+import Crosshair from "#/components/Crosshair";
 
 interface MyRouterContext {
   queryClient: QueryClient;
@@ -63,9 +63,18 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body className="font-sans antialiased wrap-anywhere">
         <ClerkProvider>
           <PostHogProvider>
-            <Header />
-            {children}
-            <Footer />
+            <div id="root-layout">
+              <header>
+                <div className="frame">
+                  <Crosshair />
+                  <Navbar />
+                  <Crosshair />
+                </div>
+              </header>
+              <main>
+                <div className="frame">{children}</div>
+              </main>
+            </div>
             <TanStackDevtools
               config={{
                 position: "bottom-right",
