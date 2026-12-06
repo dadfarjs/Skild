@@ -1,7 +1,7 @@
 import React from 'react';
 
 const TestMainBranch = () => {
-  return <div>TestMainBranch</div>;
+  return <div>TestMainBranch2</div>;
 };
 
 export default TestMainBranch;
