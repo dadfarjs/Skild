@@ -1,9 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Show, SignIn, useUser } from '@clerk/tanstack-react-start'
+import { Show, SignIn, useUser } from '@clerk/tanstack-react-start';
+import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/demo/clerk')({
   component: ClerkDemo,
-})
+});
 
 function ClerkDemo() {
   return (
@@ -40,15 +40,15 @@ function ClerkDemo() {
         </Show>
       </section>
     </main>
-  )
+  );
 }
 
 function SignedInGreeting() {
-  const { user } = useUser()
-  if (!user) return null
+  const { user } = useUser();
+  if (!user) return null;
 
-  const email = user.primaryEmailAddress?.emailAddress
-  const initial = (user.firstName || email || 'U').charAt(0).toUpperCase()
+  const email = user.primaryEmailAddress?.emailAddress;
+  const initial = (user.firstName || email || 'U').charAt(0).toUpperCase();
 
   return (
     <div className="space-y-6">
@@ -91,5 +91,5 @@ function SignedInGreeting() {
         .
       </p>
     </div>
-  )
+  );
 }

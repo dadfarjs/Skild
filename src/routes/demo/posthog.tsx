@@ -1,24 +1,24 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
-import { usePostHog } from '@posthog/react'
-import { useState } from 'react'
+import { usePostHog } from '@posthog/react';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useState } from 'react';
 
 export const Route = createFileRoute('/demo/posthog')({
   component: PostHogDemo,
-})
+});
 
 function PostHogDemo() {
-  const posthog = usePostHog()
-  const [eventCount, setEventCount] = useState(0)
-  const posthogKey = import.meta.env.VITE_POSTHOG_KEY
-  const isConfigured = Boolean(posthogKey) && posthogKey !== 'phc_xxx'
+  const posthog = usePostHog();
+  const [eventCount, setEventCount] = useState(0);
+  const posthogKey = import.meta.env.VITE_POSTHOG_KEY;
+  const isConfigured = Boolean(posthogKey) && posthogKey !== 'phc_xxx';
 
   const trackEvent = (
     eventName: string,
     properties?: Record<string, unknown>,
   ) => {
-    posthog.capture(eventName, properties)
-    setEventCount((c) => c + 1)
-  }
+    posthog.capture(eventName, properties);
+    setEventCount((c) => c + 1);
+  };
 
   return (
     <main className="demo-page demo-center">
@@ -43,6 +43,7 @@ function PostHogDemo() {
           </p>
 
           <button
+            type="button"
             onClick={() => trackEvent('button_clicked', { button: 'demo' })}
             className="demo-button w-full"
           >
@@ -86,5 +87,5 @@ function PostHogDemo() {
         </div>
       </section>
     </main>
-  )
+  );
 }

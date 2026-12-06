@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { LogIn } from "lucide-react";
+import { Link } from '@tanstack/react-router';
+import { LogIn } from 'lucide-react';
 
 const Navbar = () => {
   return (
