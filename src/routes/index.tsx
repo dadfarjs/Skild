@@ -1,13 +1,79 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { createServerFn } from '@tanstack/react-start';
+import { Terminal } from 'lucide-react';
+import SkillCard from '#/components/SkillCard';
+import { dummySkills } from '#/lib/dummy-skills';
+// import { getSkills } from "#/dataconnect-generated";
+// import { dataConnect } from "#/lib/firebase";
+
+// const getSkillsFn = createServerFn({ method: "GET" }).handler(async () => {
+// 	try {
+// 		const { data } = await getSkills(dataConnect, {
+// 			searchTerm: "",
+// 			limit: 10,
+// 		});
+
+// 		return data.skills;
+// 	} catch (error) {
+// 		console.error(error);
+// 		return [];
+// 	}
+// });
 
 export const Route = createFileRoute('/')({ component: App });
 
 function App() {
+  // const skills = Route.useLoaderData();
   return (
-    <main className="page-wrap px-4 pb-8 pt-14">
-      <section className="island-shell rise-in relative overflow-hidden rounded-[2rem] px-6 py-10 sm:px-10 sm:py-14">
-        <p className="island-kicker mb-3">TanStack Start Base Template</p>
+    <div id="home">
+      <section className="hero">
+        <div className="copy">
+          <h1>
+            The Registry for <br />
+            <span className="text-gradient">Agentic Intelligence</span>
+          </h1>
+          <p>
+            A high-performance registry for procedural agent skills. Discover,
+            publish, and operate reusable agent capabilities from a route-driven
+            workspace.
+          </p>
+        </div>
+        <div className="actions">
+          <Link to="/skills" className="btn-primary">
+            <Terminal size={18} />
+            <span>Browse Registry</span>
+          </Link>
+          <Link to="/skills/new" className="btn-secondary">
+            Publish Skill
+          </Link>
+        </div>
       </section>
-    </main>
+      <section className="latest">
+        <div className="space-y-2">
+          <h2>
+            Recently Created <span className="text-gradient">Skills</span>
+          </h2>
+          <p>
+            {' '}
+            Latest skills loaded from database in descending creation order.
+          </p>
+        </div>
+
+        <div>
+          <p>Skill Card</p>
+        </div>
+        <div>
+          {dummySkills.length > 0 ? (
+            <div className="skills-grid">
+              {dummySkills.map((skill) => (
+                <SkillCard key={skill.id} {...skill} />
+              ))}
+            </div>
+          ) : (
+            <p>No skills have been created yet.</p>
+          )}
+        </div>
+      </section>
+    </div>
   );
 }
