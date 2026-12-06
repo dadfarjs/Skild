@@ -1,5 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { LogIn } from 'lucide-react';
+import HeaderUser from '#/integrations/clerk/header-user';
+import ThemeToggle from './ThemeToggle';
 
 const Navbar = () => {
   return (
@@ -11,12 +13,13 @@ const Navbar = () => {
         <Link to="/">
           <span>Skild</span>
         </Link>
+        <ThemeToggle />
       </div>
 
       <div className="actions">
         <Link to="/sign-in/$" className="btn-primary">
           <LogIn />
-          Sign in
+          <HeaderUser />
         </Link>
       </div>
     </nav>
