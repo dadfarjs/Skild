@@ -16,6 +16,10 @@
   },
   "dependencies": {
     "@clerk/tanstack-react-start": "^1.4.21",
+    "@opentelemetry/api-logs": "^0.223.0",
+    "@opentelemetry/exporter-logs-otlp-http": "^0.302.0",
+    "@opentelemetry/resources": "^3.1.2",
+    "@opentelemetry/sdk-logs": "^3.1.2",
     "@posthog/react": "^1.7.0",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/match-sorter-utils": "9.2.6",
@@ -31,6 +35,7 @@
     "clsx": "^2.1.1",
     "lucide-react": "^0.577.0",
     "posthog-js": "^1.358.1",
+    "posthog-node": "^6.8.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwind-merge": "^3.0.2",
