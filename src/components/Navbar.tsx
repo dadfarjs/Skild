@@ -17,10 +17,10 @@ const Navbar = () => {
       </div>
 
       <div className="actions">
-        <Link to="/sign-in/$" className="btn-primary">
+        {/* <Link to="/sign-in/$" className="btn-primary">
           <LogIn />
-          <HeaderUser />
-        </Link>
+        </Link> */}
+        <HeaderUser />
       </div>
     </nav>
   );

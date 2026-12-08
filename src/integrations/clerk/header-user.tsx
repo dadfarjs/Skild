@@ -1,4 +1,6 @@
-import { Show, SignInButton, UserButton } from '@clerk/tanstack-react-start';
+import { Show, UserButton } from '@clerk/tanstack-react-start';
+import { Link } from '@tanstack/react-router';
+import { LogIn } from 'lucide-react';
 
 export default function HeaderUser() {
   return (
@@ -7,7 +9,10 @@ export default function HeaderUser() {
         <UserButton />
       </Show>
       <Show when="signed-out">
-        <SignInButton />
+        <Link to="/sign-in/$" className="btn-primary">
+          <LogIn />
+          Sign in
+        </Link>
       </Show>
     </>
   );
