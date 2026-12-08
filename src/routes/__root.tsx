@@ -1,5 +1,3 @@
-import { useUser } from '@clerk/tanstack-react-start';
-import { usePostHog } from '@posthog/react';
 import { TanStackDevtools } from '@tanstack/react-devtools';
 import type { QueryClient } from '@tanstack/react-query';
 import {
@@ -8,7 +6,6 @@ import {
   Scripts,
 } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
-import { useEffect } from 'react';
 import Crosshair from '#/components/Crosshair';
 import Navbar from '#/components/Navbar';
 import ClerkProvider from '../integrations/clerk/provider';
@@ -52,23 +49,6 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
   notFoundComponent: () => <h1>Not Found</h1>,
 });
 
-function PostHogUserIdentifier() {
-  const { user, isSignedIn } = useUser();
-  const posthog = usePostHog();
-
-  useEffect(() => {
-    if (isSignedIn && user) {
-      posthog.identify(user.id, {
-        email: user.primaryEmailAddress?.emailAddress,
-        name: user.fullName,
-      });
-    } else if (isSignedIn === false) {
-      posthog.reset();
-    }
-  }, [isSignedIn, user, posthog]);
-
-  return null;
-}
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -77,9 +57,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="font-sans antialiased wrap-anywhere">
-        <PostHogProvider>
-          <ClerkProvider>
-            <PostHogUserIdentifier />
+        <ClerkProvider>
+          <PostHogProvider>
             <div id="root-layout">
               <header>
                 <div className="frame">
@@ -104,8 +83,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 TanStackQueryDevtools,
               ]}
             />
-          </ClerkProvider>
-        </PostHogProvider>
+          </PostHogProvider>
+        </ClerkProvider>
         <Scripts />
       </body>
     </html>

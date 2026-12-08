@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react';
 if (typeof window !== 'undefined') {
   if (import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN) {
     posthog.init(import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN, {
-      api_host: import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com',
+      api_host: '/ingest',
       person_profiles: 'identified_only',
       capture_pageview: false,
       defaults: '2025-11-30',
