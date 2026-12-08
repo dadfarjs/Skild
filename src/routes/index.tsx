@@ -1,3 +1,4 @@
+import { usePostHog } from '@posthog/react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import { Terminal } from 'lucide-react';
@@ -24,6 +25,7 @@ export const Route = createFileRoute('/')({ component: App });
 
 function App() {
   // const skills = Route.useLoaderData();
+  const posthog = usePostHog();
   return (
     <div id="home">
       <section className="hero">
@@ -39,11 +41,24 @@ function App() {
           </p>
         </div>
         <div className="actions">
-          <Link to="/skills" className="btn-primary">
+          <Link
+            to="/skills"
+            className="btn-primary"
+            onClick={() => posthog.capture('browse_registry_clicked')}
+          >
             <Terminal size={18} />
             <span>Browse Registry</span>
           </Link>
-          <Link to="/skills/new" className="btn-secondary">
+          <Link
+            to="/skills/new"
+            className="btn-secondary"
+            onClick={() => {
+              posthog.capture('publish_skill_clicked', {
+                button_name: 'Publish-Skill Button',
+                title: 'Publish Skill Button',
+              });
+            }}
+          >
             Publish Skill
           </Link>
         </div>

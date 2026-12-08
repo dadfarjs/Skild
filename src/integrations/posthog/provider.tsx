@@ -4,12 +4,12 @@ import {
   usePostHog,
 } from '@posthog/react';
 import posthog from 'posthog-js';
-import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
+import { useEffect, useRef } from 'react';
 
 if (typeof window !== 'undefined') {
-  if (import.meta.env.VITE_POSTHOG_KEY) {
-    posthog.init(import.meta.env.VITE_POSTHOG_KEY, {
+  if (import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN) {
+    posthog.init(import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN, {
       api_host: import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com',
       person_profiles: 'identified_only',
       capture_pageview: false,
@@ -18,7 +18,7 @@ if (typeof window !== 'undefined') {
     });
   } else if (import.meta.env.DEV) {
     console.error(
-      'VITE_POSTHOG_KEY variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_POSTHOG_KEY is configured',
+      'VITE_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_PUBLIC_POSTHOG_PROJECT_TOKEN is configured',
     );
   }
 }

@@ -9,7 +9,7 @@ export const Route = createFileRoute('/demo/posthog')({
 function PostHogDemo() {
   const posthog = usePostHog();
   const [eventCount, setEventCount] = useState(0);
-  const posthogKey = import.meta.env.VITE_POSTHOG_KEY;
+  const posthogKey = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
   const isConfigured = Boolean(posthogKey) && posthogKey !== 'phc_xxx';
 
   const trackEvent = (
@@ -29,9 +29,9 @@ function PostHogDemo() {
         {!isConfigured && (
           <div className="demo-alert mb-4">
             <p className="text-sm">
-              <strong>Warning:</strong> VITE_POSTHOG_KEY is not configured.
-              Events won't be sent to PostHog. Add it to your <code>.env</code>{' '}
-              file.
+              <strong>Warning:</strong> VITE_PUBLIC_POSTHOG_PROJECT_TOKEN is not
+              configured. Events won't be sent to PostHog. Add it to your{' '}
+              <code>.env</code> file.
             </p>
           </div>
         )}
