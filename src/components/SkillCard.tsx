@@ -1,3 +1,4 @@
+import { usePostHog } from '@posthog/react';
 import { Link } from '@tanstack/react-router';
 import {
   ArrowBigUp,
@@ -17,6 +18,7 @@ const SkillCard = ({
   title,
   author,
 }: SkillRecord) => {
+  const posthog = usePostHog();
   const [copied, setCopied] = useState(false);
   const category = tags[0] ?? 'General';
 
@@ -24,6 +26,10 @@ const SkillCard = ({
     await navigator.clipboard.writeText(installCommand);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+    posthog.capture('install_command_copied', {
+      skill_title: title,
+      skill_category: category,
+    });
 
     // try {
     // 	await navigator.clipboard.writeText(installCommand);
@@ -120,6 +126,12 @@ const SkillCard = ({
               to="/skills"
               className="open"
               title={`Open ${title}`}
+              onClick={() =>
+                posthog.capture('skill_opened', {
+                  skill_title: title,
+                  skill_category: category,
+                })
+              }
               // onClick={() =>
               // 	posthog.capture("skill_opened", {
               // 		skill_title: title,
