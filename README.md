@@ -103,11 +103,12 @@ pnpm dlx shadcn@latest add button
 
 1. Create a PostHog account at [posthog.com](https://posthog.com)
 2. Get your Project API Key from [Project Settings](https://app.posthog.com/project/settings)
-3. Set `VITE_POSTHOG_KEY` in your `.env.local`
+3. Set `VITE_PUBLIC_POSTHOG_PROJECT_TOKEN` in your `.env.local`
+4. Browser SDK requests go through the app's same-origin `/ingest` route to avoid common ad-blocker failures.
 
 ### Optional Configuration
 
-- `VITE_POSTHOG_HOST` - Set this if you're using PostHog Cloud EU (`https://eu.i.posthog.com`) or self-hosting
+- `VITE_PUBLIC_POSTHOG_HOST` - PostHog ingestion host; defaults to US Cloud (`https://us.i.posthog.com`). Set to `https://eu.i.posthog.com` for EU Cloud.
 
 ## Routing
 

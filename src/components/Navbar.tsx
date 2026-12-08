@@ -1,5 +1,4 @@
 import { Link } from '@tanstack/react-router';
-import { LogIn } from 'lucide-react';
 import HeaderUser from '#/integrations/clerk/header-user';
 import ThemeToggle from './ThemeToggle';
 
