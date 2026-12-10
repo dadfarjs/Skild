@@ -7,10 +7,6 @@ interface SkillRecord {
   tags: string[];
   installCommand: string;
   createdAt: string | null;
-  author?: {
-    username: 'Adrian',
-    email: string | null;
-  };
   authorClerkId: string | null;
   authorEmail: string | null;
 }
