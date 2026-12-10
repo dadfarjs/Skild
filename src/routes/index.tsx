@@ -1,30 +1,29 @@
 import { usePostHog } from '@posthog/react';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { createServerFn } from '@tanstack/react-start';
 import { Terminal } from 'lucide-react';
+import ErrorComponent from '#/components/ErrorComponent';
 import SkillCard from '#/components/SkillCard';
-import { dummySkills } from '#/lib/dummy-skills';
-// import { getSkills } from "#/dataconnect-generated";
-// import { dataConnect } from "#/lib/firebase";
+import { getMySkills } from '#/server/skill';
 
-// const getSkillsFn = createServerFn({ method: "GET" }).handler(async () => {
-// 	try {
-// 		const { data } = await getSkills(dataConnect, {
-// 			searchTerm: "",
-// 			limit: 10,
-// 		});
+export const Route = createFileRoute('/')({
+  staleTime: 30_000,
+  loader: async () => {
+    const { data: skills } = await getMySkills();
+    // {
+    // 	searchTerm: "",
+    // 	limit: 10,
+    // }
 
-// 		return data.skills;
-// 	} catch (error) {
-// 		console.error(error);
-// 		return [];
-// 	}
-// });
-
-export const Route = createFileRoute('/')({ component: App });
+    console.log('authorauthorauthor:', skills);
+    return { skills };
+  },
+  pendingComponent: () => <div className="p-14 text-center">Loading...</div>,
+  errorComponent: (error: any) => ErrorComponent(error),
+  component: App,
+});
 
 function App() {
-  // const skills = Route.useLoaderData();
+  const { skills } = Route.useLoaderData();
   const posthog = usePostHog();
   return (
     <div id="home">
@@ -78,9 +77,9 @@ function App() {
           <p>Skill Card</p>
         </div>
         <div>
-          {dummySkills.length > 0 ? (
+          {skills.length > 0 ? (
             <div className="skills-grid">
-              {dummySkills.map((skill) => (
+              {skills.map((skill) => (
                 <SkillCard key={skill.id} {...skill} />
               ))}
             </div>

@@ -6,7 +6,6 @@ export const Route = createFileRoute('/skills/')({
   staleTime: 30_000,
   loader: async () => {
     const { data: skilds } = await getMySkills();
-    console.log('selectselectselectselect', skilds);
     return { skilds };
   },
   pendingComponent: () => <div className="p-14 text-center">Loading...</div>,

@@ -4,11 +4,16 @@ import {
   ArrowBigUp,
   ArrowUpRight,
   Bookmark,
+  BookmarkIcon,
   Check,
   Copy,
   MessageSquare,
 } from 'lucide-react';
-import React, { useState } from 'react';
+import { useState } from 'react';
+import type { GetSkillsData } from '#/types';
+import { Toggle } from './ui/toggle';
+
+type SkillCardProps = GetSkillsData['skills'][number];
 
 const SkillCard = ({
   createdAt,
@@ -17,32 +22,25 @@ const SkillCard = ({
   tags,
   title,
   author,
-}: SkillRecord) => {
-  const posthog = usePostHog();
+}: SkillCardProps) => {
   const [copied, setCopied] = useState(false);
+  const posthog = usePostHog();
+
   const category = tags[0] ?? 'General';
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(installCommand);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-    posthog.capture('install_command_copied', {
-      skill_title: title,
-      skill_category: category,
-    });
-
-    // try {
-    // 	await navigator.clipboard.writeText(installCommand);
-    // 	setCopied(true);
-    // 	setTimeout(() => setCopied(false), 2000);
-    // 	posthog.capture("install_command_copied", {
-    // 		skill_title: title,
-    // 		skill_category: category,
-    // 		install_command: installCommand,
-    // 	});
-    // } catch {
-    // 	setCopied(false);
-    // }
+    try {
+      await navigator.clipboard.writeText(installCommand);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+      posthog.capture('install_command_copied', {
+        skill_title: title,
+        skill_category: category,
+        install_command: installCommand,
+      });
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -70,11 +68,11 @@ const SkillCard = ({
           <div className="author">
             <img
               src={author?.imageUrl || '/logo512.png'}
-              alt={`${author?.username ?? 'Adrian'} avatar`}
+              alt={`${author?.username} avatar`}
               className="avatar"
             />
             <div className="author-copy">
-              <p>{author?.username ?? 'Adrian'}</p>
+              <p>{author?.username}</p>
               <p>
                 {createdAt
                   ? new Date(createdAt).toLocaleDateString()
@@ -85,6 +83,7 @@ const SkillCard = ({
 
           <p className="category">{category}</p>
         </div>
+
         <div className="summary">
           <Link to="/skills" className="title-link">
             <h3>{title}</h3>
@@ -132,25 +131,22 @@ const SkillCard = ({
                   skill_category: category,
                 })
               }
-              // onClick={() =>
-              // 	posthog.capture("skill_opened", {
-              // 		skill_title: title,
-              // 		skill_category: category,
-              // 	})
-              // }
             >
               <span>Open</span>
               <ArrowUpRight size={14} />
             </Link>
 
-            <button
-              type="button"
+            <Toggle
+              aria-label="Toggle bookmark"
+              size="sm"
+              variant="outline"
               className="save"
-              aria-label="Saved state"
-              disabled
             >
-              <Bookmark size={16} />
-            </button>
+              <BookmarkIcon
+                className="group-aria-pressed/toggle:fill-foreground"
+                size={16}
+              />
+            </Toggle>
           </div>
         </div>
       </div>
