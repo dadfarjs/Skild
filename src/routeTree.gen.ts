@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiSkillRouteImport } from './routes/api/skill'
 import { Route as DemoClerkRouteImport } from './routes/demo/clerk'
 import { Route as DemoPosthogRouteImport } from './routes/demo/posthog'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
@@ -22,6 +23,11 @@ import { Route as _authSignUpSplatRouteImport } from './routes/__auth/sign-up.$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSkillRoute = ApiSkillRouteImport.update({
+  id: '/api/skill',
+  path: '/api/skill',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoClerkRoute = DemoClerkRouteImport.update({
@@ -67,6 +73,7 @@ const _authSignUpSplatRoute = _authSignUpSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/skill': typeof ApiSkillRoute
   '/demo/clerk': typeof DemoClerkRoute
   '/demo/posthog': typeof DemoPosthogRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/skill': typeof ApiSkillRoute
   '/demo/clerk': typeof DemoClerkRoute
   '/demo/posthog': typeof DemoPosthogRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
@@ -90,6 +98,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/skill': typeof ApiSkillRoute
   '/demo/clerk': typeof DemoClerkRoute
   '/demo/posthog': typeof DemoPosthogRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/api/skill'
     | '/demo/clerk'
     | '/demo/posthog'
     | '/demo/tanstack-query'
@@ -114,6 +124,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/api/skill'
     | '/demo/clerk'
     | '/demo/posthog'
     | '/demo/tanstack-query'
@@ -125,6 +136,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/api/skill'
     | '/demo/clerk'
     | '/demo/posthog'
     | '/demo/tanstack-query'
@@ -137,6 +149,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiSkillRoute: typeof ApiSkillRoute
   DemoClerkRoute: typeof DemoClerkRoute
   DemoPosthogRoute: typeof DemoPosthogRoute
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
@@ -154,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/skill': {
+      id: '/api/skill'
+      path: '/api/skill'
+      fullPath: '/api/skill'
+      preLoaderRoute: typeof ApiSkillRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/clerk': {
@@ -217,6 +237,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiSkillRoute: ApiSkillRoute,
   DemoClerkRoute: DemoClerkRoute,
   DemoPosthogRoute: DemoPosthogRoute,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,

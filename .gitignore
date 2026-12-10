@@ -4,6 +4,9 @@ dist
 dist-ssr
 *.local
 .env
+.env.*
+!.env.example
+.env.local
 .nitro
 .tanstack
 .wrangler
@@ -11,4 +14,8 @@ dist-ssr
 .vinxi
 __unconfig*
 todos.json
-.env.local
+
+
+# supabase data connect
+.firebase
+dataconnect/.dataconnect

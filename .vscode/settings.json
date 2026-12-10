@@ -1,7 +1,5 @@
 {
-  "cSpell.words": [
-      "Skild"
-  ],
+  "cSpell.words": ["Skild", "skilds"],
   "files.watcherExclude": {
     "**/routeTree.gen.ts": true
   },
@@ -34,5 +32,11 @@
   },
   "editor.codeActionsOnSave": {
     "source.organizeImports.biome": "explicit"
-  }
+  },
+  "terminal.integrated.commandsToSkipShell": [
+    "kilo-code.new.agentManagerOpen",
+    "kilo-code.new.agentManager.showTerminal",
+    "kilo-code.new.agentManager.previousTerminal",
+    "kilo-code.new.agentManager.nextTerminal"
+  ]
 }
